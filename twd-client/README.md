@@ -6,7 +6,7 @@ Dark mode.
 ## OAuth2 Token Revocation  
 
 `.env` includes a variable `VITE_OAUTH2_REVOKE`  
-Must be set to true, with the [Thighthat](https://github.com/igorbalden/thighthat) Golang Api Server,  
+Must be set to true, with the [tighthat](https://github.com/igorbalden/tighthat) Golang Api Server,  
 to use this feature.  
   
 When this frontend is used with the Node Api Server included in this repo,  
