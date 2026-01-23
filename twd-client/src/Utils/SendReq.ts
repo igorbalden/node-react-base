@@ -1,7 +1,6 @@
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export default async function sendReq(reqUrl: string, reqMethod: string, reqData: string): Promise<any> {
-  
   return await fetch(reqUrl, {
     method: reqMethod,
     mode: 'cors',

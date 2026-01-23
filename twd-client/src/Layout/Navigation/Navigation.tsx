@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useState, type MouseEvent } from 'reac
 import { Link, useLocation } from "react-router-dom";
 import { Disclosure, DisclosureButton, DisclosurePanel, Menu, MenuButton, MenuItem, MenuItems } from '@headlessui/react'
 import { Bars3Icon, BellIcon, XMarkIcon, UserCircleIcon } from '@heroicons/react/24/outline'
-import { useSpinner } from '../../context/spinnerContext';
 import { useAuth } from "../../context/AuthContextProvider";
 
 interface NavigationType {
@@ -13,7 +12,6 @@ interface NavigationType {
 
 export function Navigation(props) {
 
-  const setSpin = useSpinner();
   const authContext = useAuth();
   const location = useLocation();
   const [userNavigation, setUserNavigation] = useState<NavigationType[]>([{ name: 'Login', href: '/auth/login' }]);
@@ -31,7 +29,8 @@ export function Navigation(props) {
       case '/preferences': return 'Preferences';
       case '/auth/login': return 'Login';
       case '/auth/signup': return 'Sign Up';
-      default: return '/';
+      case '/logout': return 'Logout';
+      default: return 'Home';
     }
   };
   
@@ -41,12 +40,8 @@ export function Navigation(props) {
 
   function logout(e: MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
-    setSpin(true);
-    setTimeout(() => {
-      authContext?.dispatch({ type: "cleanUser" });
-      setSpin(false);
-      return true;
-    }, 1000);
+    // Redirect to logout route
+    window.location.href = '/logout';
   };
 
   const getUserNavigation = useCallback(() => { return (
